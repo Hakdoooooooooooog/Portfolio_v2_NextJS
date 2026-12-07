@@ -6,6 +6,7 @@ import Footer from "@/portfolio/components/footer";
 import { themeInitScript } from "@/portfolio/components/theme-script";
 import SplashScreen from "@/portfolio/components/splash-screen";
 import PwaRegister from "@/portfolio/components/pwa-register";
+import MotionProvider from "@/portfolio/components/motion-provider";
 import {
   SITE_URL,
   aboutData,
@@ -172,11 +173,19 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <SplashScreen />
-        <PwaRegister />
-        <Navbar />
-        {children}
-        <Footer />
+        <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-accent-foreground focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-foreground"
+          >
+            Skip to main content
+          </a>
+          <SplashScreen />
+          <PwaRegister />
+          <Navbar />
+          {children}
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

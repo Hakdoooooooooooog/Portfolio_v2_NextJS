@@ -9,7 +9,7 @@ import {
 } from "react";
 import { TNavigationLink } from "@/portfolio/utils/types";
 import { NavigationMenu } from "@base-ui-components/react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { LucideProps } from "lucide-react";
 import {
   BriefcaseIcon,
@@ -40,6 +40,7 @@ export default function NavItems({
 }: NavItemsProps) {
   const [activeSection, setActiveSection] = useState<string>("#about");
   const [mounted, setMounted] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const isClickingRef = useRef(false);
   const scrollEndTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -188,8 +189,9 @@ export default function NavItems({
           <NavigationMenu.Link
             href={item.href}
             aria-label={item.label}
+            aria-current={isActive ? "location" : undefined}
             onClick={() => handleLinkClick(item.href)}
-            className={`group relative grid place-items-center size-8 rounded-[4px] transition-colors duration-150 select-none ${
+            className={`group relative grid place-items-center size-11 rounded-[4px] transition-colors duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
               isActive
                 ? "bg-surface-subtle text-accent"
                 : "text-muted hover:text-foreground hover:bg-surface-subtle/60"
@@ -197,8 +199,8 @@ export default function NavItems({
           >
             <Icon className="size-4" />
             <span
-              aria-hidden
-              className="pointer-events-none absolute right-full mr-2.5 px-2.5 py-1 rounded-[4px] border border-border bg-surface text-foreground text-xs font-mono whitespace-nowrap shadow-md opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-150"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-full mr-2.5 px-2.5 py-1 rounded-[4px] border border-border-control bg-surface text-foreground text-xs font-mono whitespace-nowrap shadow-md opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-150 motion-reduce:transition-none"
             >
               {item.label}
             </span>
@@ -212,15 +214,16 @@ export default function NavItems({
         <NavigationMenu.Item key={item.label}>
           <NavigationMenu.Link
             href={item.href}
+            aria-current={isActive ? "location" : undefined}
             onClick={() => handleLinkClick(item.href)}
-            className={`flex items-center gap-2.5 px-2.5 py-2 rounded-[4px] text-xs font-mono transition-colors duration-150 select-none ${
+            className={`flex min-h-[44px] items-center gap-2.5 px-2.5 py-2 rounded-[4px] text-xs font-mono transition-colors duration-150 select-none ${
               isActive
                 ? "bg-surface-subtle text-foreground font-semibold border-l-2 border-accent"
                 : "text-muted hover:text-foreground hover:bg-surface-subtle/60"
             }`}
           >
             <Icon
-              className={`size-3.5 shrink-0 ${
+              className={`size-4 shrink-0 ${
                 isActive ? "text-accent" : "text-muted"
               }`}
             />
@@ -234,20 +237,25 @@ export default function NavItems({
       <NavigationMenu.Item key={item.label} className="relative">
         <NavigationMenu.Link
           href={item.href}
+          aria-current={isActive ? "location" : undefined}
           onClick={() => handleLinkClick(item.href)}
-          className={`relative py-1 text-xs font-mono font-medium transition-colors duration-150 block select-none ${
+          className={`relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 py-2 text-xs font-mono font-medium transition-colors duration-150 select-none rounded-[4px] ${
             isActive
               ? "text-foreground font-semibold"
               : "text-muted hover:text-foreground"
           }`}
         >
-          {item.label}
+          <span>{item.label}</span>
           {mounted && isActive ? (
             <motion.span
               layoutId="nav-underline-active"
-              aria-hidden
-              className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-accent"
-              transition={{ type: "spring", damping: 28, stiffness: 360 }}
+              aria-hidden="true"
+              className="absolute left-2 right-2 bottom-1.5 h-[2px] bg-accent"
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { type: "spring", damping: 28, stiffness: 360 }
+              }
             />
           ) : null}
         </NavigationMenu.Link>

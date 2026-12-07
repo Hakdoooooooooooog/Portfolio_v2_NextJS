@@ -51,9 +51,10 @@ export default function ThemeSwitch() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label="Toggle dark theme"
+      aria-pressed={hydrated ? isDark : false}
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="grid place-items-center size-8 rounded-[4px] border border-border bg-surface/90 backdrop-blur-md text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
+      className="grid place-items-center size-11 rounded-[4px] border border-border-control bg-surface/95 backdrop-blur-md text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {hydrated ? (
         isDark ? (
@@ -62,7 +63,7 @@ export default function ThemeSwitch() {
           <MoonIcon className="size-4" />
         )
       ) : (
-        <span className="size-3.5 rounded-[2px] bg-muted/25 animate-pulse" />
+        <span className="size-4 rounded-[2px] bg-muted/30 animate-pulse" />
       )}
     </button>
   );
