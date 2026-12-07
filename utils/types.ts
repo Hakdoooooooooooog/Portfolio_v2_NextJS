@@ -66,7 +66,15 @@ export type TProjectData = {
     imageAlt: string;
     demoLink: string;
     serverLink: string;
+    releaseLink: string;
+    releaseLabel: string;
   }>;
+};
+
+export type TExperienceLogo = {
+  src?: string;
+  monogram: string;
+  tone?: "corporate" | "civic";
 };
 
 export type TExperienceData = {
@@ -76,6 +84,7 @@ export type TExperienceData = {
     location: string;
     startDate?: string;
     endDate?: string;
+    logo?: TExperienceLogo;
   };
   additionalInfo: {
     description?: string;
