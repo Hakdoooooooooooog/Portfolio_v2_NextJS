@@ -23,7 +23,15 @@ export default function HomeSection() {
             id="hero-heading"
             className="text-display-xl mt-3 text-foreground"
           >
-            {aboutData.headline}
+            {aboutData.headline.split(/(full-stack)/i).map((part, i) =>
+              part.toLowerCase() === "full-stack" ? (
+                <span key={i} className="whitespace-nowrap">
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
           </h1>
 
           <p className="text-body-lg text-muted mt-5 md:mt-6 leading-relaxed max-w-3xl">

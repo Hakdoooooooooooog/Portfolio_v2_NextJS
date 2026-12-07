@@ -7,6 +7,7 @@ import {
 import {
   CodeIcon,
   FileIcon,
+  LinkedInIcon,
   MailIcon,
 } from "@/portfolio/components/icons";
 import CopyEmailButton from "./components/copy-email-button";
@@ -37,8 +38,8 @@ export default function ContactSection() {
 
       <div className="border-t border-border mt-8" aria-hidden="true" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
-        <div className="lg:col-span-5 min-w-0 rounded-[6px] border border-border-control bg-surface p-4 sm:p-6 md:p-8 flex flex-col gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-stretch">
+        <div className="lg:col-span-5 min-w-0 h-full rounded-[6px] border border-border-control bg-surface p-4 sm:p-6 md:p-8 flex flex-col justify-between gap-6">
           <div>
             <p className="text-eyebrow text-muted">Direct Email</p>
             <a
@@ -64,19 +65,24 @@ export default function ContactSection() {
           <div className="border-t border-border pt-5">
             <p className="text-eyebrow text-muted">Links</p>
             <div className="mt-2.5 flex flex-wrap gap-3 text-small font-mono">
-              {socialLinks.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${s.label} profile (opens in a new tab)`}
-                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-border-control bg-background px-3 py-2 text-xs font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
-                >
-                  <CodeIcon className="size-4 shrink-0 text-muted group-hover:text-accent transition-colors" />
-                  <span>{s.label}</span>
-                </a>
-              ))}
+              {socialLinks.map((s) => {
+                const SocialIcon =
+                  s.type === "linkedin" ? LinkedInIcon : CodeIcon;
+
+                return (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${s.label} profile (opens in a new tab)`}
+                    className="group inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-border-control bg-background px-3 py-2 text-xs font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+                  >
+                    <SocialIcon className="size-4 shrink-0 text-muted group-hover:text-accent transition-colors" />
+                    <span>{s.label}</span>
+                  </a>
+                );
+              })}
               <a
                 href={RESUME_URL}
                 target="_blank"

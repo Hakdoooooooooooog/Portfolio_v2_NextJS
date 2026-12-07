@@ -20,7 +20,7 @@ export type TCertificate = {
 };
 
 export type TSkillData = {
-  src: string;
+  src?: string;
   name: string;
 };
 

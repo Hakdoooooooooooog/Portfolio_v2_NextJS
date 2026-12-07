@@ -327,8 +327,9 @@ export default function FeaturedProjectCard({
   );
 
   const renderFooterBlock = () => (
-    <div className="mt-5 pt-4 border-t border-border">
-      <p className="text-xs font-mono text-muted flex flex-wrap gap-x-2 gap-y-1">
+    <div className="mt-auto pt-5">
+      <div className="pt-4 border-t border-border">
+        <p className="text-xs font-mono text-muted flex flex-wrap gap-x-2 gap-y-1">
         {tags.slice(0, 5).map((tag, i, arr) => (
           <span key={tag}>
             {tag}
@@ -402,23 +403,24 @@ export default function FeaturedProjectCard({
           </a>
         ) : null}
 
-        {isPrivateRepo && !sourceUrl ? (
-          <span className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-border bg-surface-subtle px-3 py-2 text-xs font-mono text-muted">
-            <LockIcon className="size-4 shrink-0" />
-            <span>Private Repository</span>
-          </span>
-        ) : null}
+          {isPrivateRepo && !sourceUrl ? (
+            <span className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-border bg-surface-subtle px-3 py-2 text-xs font-mono text-muted">
+              <LockIcon className="size-4 shrink-0" />
+              <span>Private Repository</span>
+            </span>
+          ) : null}
+        </div>
       </div>
     </div>
   );
 
   return (
     <article
-      className={`min-w-0 rounded-[6px] border border-border-control bg-surface p-4 sm:p-6 flex flex-col justify-between h-full ${
+      className={`min-w-0 rounded-[6px] border border-border-control bg-surface p-4 sm:p-6 flex flex-col h-full ${
         isWideFeatured ? "col-span-full" : ""
       }`}
     >
-      <div>
+      <div className="flex-1 flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border text-xs font-mono text-muted">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-foreground font-semibold">{paddedIndex}</span>
@@ -445,7 +447,7 @@ export default function FeaturedProjectCard({
         </div>
 
         {isWideFeatured ? (
-          <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             <div className="lg:col-span-6 min-w-0">{renderMediaBlock()}</div>
             <div className="lg:col-span-6 min-w-0 flex flex-col justify-between h-full">
               {renderCopyBlock()}

@@ -50,26 +50,7 @@ export default function CredentialsList({
       </ul>
 
       {moreCredentials.length > 0 ? (
-        <div className="mt-6">
-          <button
-            type="button"
-            onClick={() => setShowAll((prev) => !prev)}
-            aria-expanded={showAll}
-            aria-controls="more-credentials"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-border-control bg-surface px-4 py-2.5 text-xs font-mono font-medium text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <span>
-              {showAll
-                ? "Show fewer"
-                : `Show all ${totalCount} credentials`}
-            </span>
-            <ChevronDownIcon
-              className={`size-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
-                showAll ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-
+        <>
           {showAll ? (
             <ul
               id="more-credentials"
@@ -113,7 +94,28 @@ export default function CredentialsList({
               })}
             </ul>
           ) : null}
-        </div>
+
+          <div className="mt-6">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              aria-controls="more-credentials"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-border-control bg-surface px-4 py-2.5 text-xs font-mono font-medium text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span>
+                {showAll
+                  ? "Show fewer"
+                  : `Show all ${totalCount} credentials`}
+              </span>
+              <ChevronDownIcon
+                className={`size-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
+                  showAll ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </div>
+        </>
       ) : null}
     </div>
   );
