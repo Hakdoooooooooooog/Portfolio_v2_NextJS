@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import { useReveal } from "@/portfolio/components/use-reveal";
 import CertificateThumbnail from "./certificate-thumbnail";
-import { ArrowUpRightIcon } from "@/portfolio/components/icons";
+import { BadgeCheckIcon } from "@/portfolio/components/icons";
 
 type CompactCertificateRowProps = {
   title: string;
@@ -13,6 +13,7 @@ type CompactCertificateRowProps = {
   imageSrc?: string;
   verifyHref?: string;
   delayMs?: number;
+  disableReveal?: boolean;
 };
 
 function formatDate(iso: string): string {
@@ -33,22 +34,27 @@ export default function CompactCertificateRow({
   imageSrc,
   verifyHref,
   delayMs = 0,
+  disableReveal = false,
 }: CompactCertificateRowProps) {
   const ref = useReveal<HTMLElement>();
 
   return (
     <article
-      ref={ref}
-      className="reveal flex gap-3 sm:gap-4 py-4 min-w-0"
-      style={{ "--reveal-delay": `${delayMs}ms` } as CSSProperties}
+      ref={disableReveal ? undefined : ref}
+      className={`${disableReveal ? "" : "reveal"} flex gap-3 sm:gap-4 py-2 min-w-0`}
+      style={
+        disableReveal
+          ? undefined
+          : ({ "--reveal-delay": `${delayMs}ms` } as CSSProperties)
+      }
     >
       {imageSrc ? (
-        <div className="relative w-20 h-16 sm:w-28 sm:h-20 shrink-0 rounded-[4px] overflow-hidden border border-border bg-surface">
+        <div className="relative w-20 h-16 sm:w-24 sm:h-20 shrink-0 rounded-[4px] overflow-hidden border border-border-control bg-background">
           <CertificateThumbnail src={imageSrc} alt={alt} />
         </div>
       ) : null}
 
-      <div className="flex-1 min-w-0 max-w-3xl">
+      <div className="flex-1 min-w-0">
         <h3 className="text-heading-row text-foreground">{title}</h3>
         <p className="text-xs font-mono text-muted mt-1.5">
           {issuer} · {formatDate(date)}
@@ -58,10 +64,11 @@ export default function CompactCertificateRow({
             href={verifyHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 mt-2 text-xs font-mono text-foreground transition-colors hover:text-accent hover:underline underline-offset-4"
+            aria-label={`Verify ${title} credential (opens in a new tab)`}
+            className="inline-flex min-h-[44px] items-center gap-1.5 mt-2 px-2.5 py-2 -ml-2.5 rounded-[4px] text-xs font-mono font-medium text-foreground transition-colors hover:text-accent hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
+            <BadgeCheckIcon className="size-4 shrink-0 text-accent" />
             <span>Verify credential</span>
-            <ArrowUpRightIcon className="size-3.5" />
           </a>
         ) : null}
       </div>

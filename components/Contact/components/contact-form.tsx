@@ -7,10 +7,10 @@ import {
   useTransition,
   type SubmitEvent,
 } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   contactFormSchema,
   type ContactFormValues,
@@ -20,21 +20,22 @@ import {
   type ContactActionResult,
 } from "@/portfolio/app/actions/contact";
 import { useThemeStore } from "@/portfolio/utils/store/theme-store";
-import { ArrowRightIcon, CloseIcon } from "@/portfolio/components/icons";
+import { CloseIcon, SendIcon } from "@/portfolio/components/icons";
 
 export default function ContactForm() {
   const theme = useThemeStore((s) => s.theme);
   const turnstileRef = useRef<TurnstileInstance | null>(null);
   const [turnstileActivated, setTurnstileActivated] = useState(false);
   const [result, setResult] = useState<ContactActionResult | null>(null);
+  const [statusAnnouncement, setStatusAnnouncement] = useState("");
   const [isPending, startTransition] = useTransition();
+  const shouldReduceMotion = useReducedMotion();
 
   const {
     register,
     handleSubmit,
     setValue,
     reset,
-    control,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -48,27 +49,7 @@ export default function ContactForm() {
     },
   });
 
-  const [
-    nameValue,
-    emailValue,
-    subjectValue,
-    messageValue,
-    turnstileTokenValue,
-  ] = useWatch({
-    control,
-    name: ["name", "email", "subject", "message", "turnstileToken"],
-  });
-
-  const isFormFilled =
-    Boolean(nameValue?.trim()) &&
-    Boolean(emailValue?.trim()) &&
-    Boolean(subjectValue?.trim()) &&
-    Boolean(messageValue?.trim());
-
-  const isTurnstileGranted = Boolean(turnstileTokenValue?.trim());
-  const isSubmitDisabled = isPending || !isFormFilled || !isTurnstileGranted;
-
-  // Listen for custom event from TicketSupport "Request walkthrough / demo" CTA
+  // Listen for custom event from TicketSupport "Request Walkthrough" CTA
   useEffect(() => {
     const handlePrefill = (event: Event) => {
       const customEvent = event as CustomEvent<{
@@ -97,29 +78,41 @@ export default function ContactForm() {
 
   const handleFormSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    handleSubmit((data: ContactFormValues) => {
-      setResult(null);
+    setTurnstileActivated(true);
 
-      startTransition(async () => {
-        const res = await sendContactEmail(data);
-        setResult(res);
+    handleSubmit(
+      (data: ContactFormValues) => {
+        setResult(null);
+        setStatusAnnouncement("Sending message...");
 
-        if (res.success) {
-          reset({
-            name: "",
-            email: "",
-            subject: "",
-            message: "",
-            turnstileToken: "",
-            honeypot: "",
-          });
-          turnstileRef.current?.reset();
-        } else {
-          setValue("turnstileToken", "", { shouldValidate: false });
-          turnstileRef.current?.reset();
-        }
-      });
-    })(e);
+        startTransition(async () => {
+          const res = await sendContactEmail(data);
+          setResult(res);
+          setStatusAnnouncement(res.message);
+
+          if (res.success) {
+            reset({
+              name: "",
+              email: "",
+              subject: "",
+              message: "",
+              turnstileToken: "",
+              honeypot: "",
+            });
+            turnstileRef.current?.reset();
+          } else {
+            setValue("turnstileToken", "", { shouldValidate: false });
+            turnstileRef.current?.reset();
+          }
+        });
+      },
+      (invalidErrors) => {
+        const errorCount = Object.keys(invalidErrors).length;
+        setStatusAnnouncement(
+          `Form has ${errorCount} validation ${errorCount === 1 ? "error" : "errors"}. Please review the highlighted fields.`,
+        );
+      },
+    )(e);
   };
 
   const turnstileSiteKey =
@@ -130,7 +123,8 @@ export default function ContactForm() {
       onSubmit={handleFormSubmit}
       onFocus={() => setTurnstileActivated(true)}
       noValidate
-      className="min-w-0 rounded-[6px] border border-border bg-surface p-4 sm:p-6 md:p-8 flex flex-col gap-5"
+      aria-label="Send a message"
+      className="min-w-0 rounded-[6px] border border-border-control bg-surface p-4 sm:p-6 md:p-8 flex flex-col gap-5"
     >
       {/* Invisible honeypot field */}
       <div
@@ -153,20 +147,27 @@ export default function ContactForm() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-name"
-            className="text-small font-mono text-muted"
+            className="text-small font-mono text-foreground"
           >
-            Your Name <span className="text-accent">*</span>
+            Your Name <span className="text-accent" aria-hidden="true">*</span>
           </label>
           <input
             id="contact-name"
             type="text"
             placeholder="Jane Doe"
             autoComplete="name"
+            aria-required="true"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "contact-name-error" : undefined}
             {...register("name")}
-            className="w-full rounded-md border border-border bg-background px-3.5 py-2.5 text-body text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+            className="w-full min-h-[44px] rounded-md border border-border-control bg-background px-3.5 py-2.5 text-body text-foreground placeholder:text-muted/85 transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
           {errors.name ? (
-            <p className="text-xs text-red-500 font-mono mt-0.5">
+            <p
+              id="contact-name-error"
+              role="alert"
+              className="text-xs text-red-700 dark:text-red-300 font-mono mt-0.5"
+            >
               {errors.name.message}
             </p>
           ) : null}
@@ -175,20 +176,28 @@ export default function ContactForm() {
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="contact-email"
-            className="text-small font-mono text-muted"
+            className="text-small font-mono text-foreground"
           >
-            Email Address <span className="text-accent">*</span>
+            Email Address{" "}
+            <span className="text-accent" aria-hidden="true">*</span>
           </label>
           <input
             id="contact-email"
             type="email"
             placeholder="jane@company.com"
             autoComplete="email"
+            aria-required="true"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "contact-email-error" : undefined}
             {...register("email")}
-            className="w-full rounded-md border border-border bg-background px-3.5 py-2.5 text-body text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+            className="w-full min-h-[44px] rounded-md border border-border-control bg-background px-3.5 py-2.5 text-body text-foreground placeholder:text-muted/85 transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           />
           {errors.email ? (
-            <p className="text-xs text-red-500 font-mono mt-0.5">
+            <p
+              id="contact-email-error"
+              role="alert"
+              className="text-xs text-red-700 dark:text-red-300 font-mono mt-0.5"
+            >
               {errors.email.message}
             </p>
           ) : null}
@@ -199,19 +208,28 @@ export default function ContactForm() {
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="contact-subject"
-          className="text-small font-mono text-muted"
+          className="text-small font-mono text-foreground"
         >
-          Subject <span className="text-accent">*</span>
+          Subject <span className="text-accent" aria-hidden="true">*</span>
         </label>
         <input
           id="contact-subject"
           type="text"
           placeholder="Role inquiry / TicketSupport walkthrough"
+          aria-required="true"
+          aria-invalid={Boolean(errors.subject)}
+          aria-describedby={
+            errors.subject ? "contact-subject-error" : undefined
+          }
           {...register("subject")}
-          className="w-full rounded-md border border-border bg-background px-3.5 py-2.5 text-body text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          className="w-full min-h-[44px] rounded-md border border-border-control bg-background px-3.5 py-2.5 text-body text-foreground placeholder:text-muted/85 transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
         {errors.subject ? (
-          <p className="text-xs text-red-500 font-mono mt-0.5">
+          <p
+            id="contact-subject-error"
+            role="alert"
+            className="text-xs text-red-700 dark:text-red-300 font-mono mt-0.5"
+          >
             {errors.subject.message}
           </p>
         ) : null}
@@ -221,19 +239,28 @@ export default function ContactForm() {
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="contact-message"
-          className="text-small font-mono text-muted"
+          className="text-small font-mono text-foreground"
         >
-          Message <span className="text-accent">*</span>
+          Message <span className="text-accent" aria-hidden="true">*</span>
         </label>
         <textarea
           id="contact-message"
           rows={5}
           placeholder="Tell me about your team, the project, or what you'd like to discuss..."
+          aria-required="true"
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={
+            errors.message ? "contact-message-error" : undefined
+          }
           {...register("message")}
-          className="w-full rounded-md border border-border bg-background p-3.5 text-body text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent resize-y"
+          className="w-full rounded-md border border-border-control bg-background p-3.5 text-body text-foreground placeholder:text-muted/85 transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent resize-y"
         />
         {errors.message ? (
-          <p className="text-xs text-red-500 font-mono mt-0.5">
+          <p
+            id="contact-message-error"
+            role="alert"
+            className="text-xs text-red-700 dark:text-red-300 font-mono mt-0.5"
+          >
             {errors.message.message}
           </p>
         ) : null}
@@ -263,10 +290,18 @@ export default function ContactForm() {
           ) : null}
         </div>
         {errors.turnstileToken ? (
-          <p className="text-xs text-red-500 font-mono">
+          <p
+            id="contact-turnstile-error"
+            role="alert"
+            className="text-xs text-red-700 dark:text-red-300 font-mono"
+          >
             {errors.turnstileToken.message}
           </p>
         ) : null}
+      </div>
+
+      <div role="status" aria-live="polite" className="sr-only">
+        {statusAnnouncement}
       </div>
 
       {/* Submission Feedback Banner */}
@@ -274,25 +309,31 @@ export default function ContactForm() {
         {result ? (
           <motion.div
             key="result-banner"
-            initial={{ opacity: 0, height: 0 }}
+            role={result.success ? "status" : "alert"}
+            aria-live="polite"
+            initial={
+              shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }
+            }
             animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.18 }}
+            exit={
+              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }
+            }
+            transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
             className={`rounded-md p-4 text-small border overflow-hidden ${
               result.success
-                ? "border-accent/40 bg-accent/10 text-foreground"
-                : "border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400"
+                ? "border-accent/50 bg-accent/10 text-foreground"
+                : "border-red-600/50 dark:border-red-400/50 bg-red-500/10 text-red-700 dark:text-red-300"
             }`}
           >
             <div className="flex items-start justify-between gap-2">
-              <p className="font-medium">{result.message}</p>
+              <p className="font-medium py-2">{result.message}</p>
               <button
                 type="button"
                 onClick={() => setResult(null)}
                 aria-label="Dismiss notice"
-                className="grid place-items-center size-6 rounded text-muted hover:text-foreground cursor-pointer"
+                className="grid place-items-center size-11 shrink-0 rounded text-foreground hover:text-accent cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                <CloseIcon className="size-3.5" />
+                <CloseIcon className="size-4" />
               </button>
             </div>
           </motion.div>
@@ -302,22 +343,15 @@ export default function ContactForm() {
       {/* Submit Button */}
       <button
         type="submit"
-        disabled={isSubmitDisabled}
-        title={
-          !isFormFilled
-            ? "Please complete all fields before sending"
-            : !isTurnstileGranted
-              ? "Please complete the verification check"
-              : undefined
-        }
-        className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3 text-small font-medium text-accent-foreground transition-colors hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-accent cursor-pointer shadow-sm"
+        disabled={isPending}
+        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-accent px-6 py-3 text-small font-medium text-accent-foreground transition-colors hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        <span>{isPending ? "Sending message..." : "Send Message"}</span>
-        <ArrowRightIcon
-          className={`size-4 transition-transform ${
-            isPending ? "animate-pulse" : ""
+        <SendIcon
+          className={`size-4 shrink-0 ${
+            isPending ? "animate-pulse motion-reduce:animate-none" : ""
           }`}
         />
+        <span>{isPending ? "Sending message..." : "Send Message"}</span>
       </button>
     </form>
   );

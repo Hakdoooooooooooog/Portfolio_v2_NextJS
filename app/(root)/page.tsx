@@ -12,10 +12,8 @@ export default function Home() {
     <div className="flex flex-col divide-y divide-border">
       <HomeSection />
       <Projects />
-      <div className="container-page py-16 md:py-24 grid grid-cols-1 xl:grid-cols-12 gap-12 items-start">
-        <Experiences className="xl:col-span-6 min-w-0" />
-        <AboutAndStackColumn className="xl:col-span-6 min-w-0 xl:border-l xl:border-border xl:pl-12" />
-      </div>
+      <Experiences />
+      <AboutAndStackColumn />
       <CredentialsBand />
       <ContactSection />
     </div>

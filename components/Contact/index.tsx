@@ -4,75 +4,88 @@ import {
   aboutData,
   socialLinks,
 } from "@/portfolio/utils/constants";
-import { ArrowUpRightIcon } from "@/portfolio/components/icons";
+import {
+  CodeIcon,
+  FileIcon,
+  MailIcon,
+} from "@/portfolio/components/icons";
 import CopyEmailButton from "./components/copy-email-button";
 import ContactForm from "./components/contact-form";
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="container-page py-16 md:py-24">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="container-page py-16 md:py-24"
+    >
       <div className="max-w-3xl">
         <p className="text-eyebrow text-muted">Contact</p>
 
-        <h2 className="text-display-lg text-foreground mt-3">
+        <h2
+          id="contact-heading"
+          className="text-display-lg text-foreground mt-3"
+        >
           Let&apos;s build something solid
         </h2>
 
         <p className="text-body-lg text-muted mt-3">
-          Open to full-stack, backend, and AI engineering roles, or a technical
-          walkthrough of TicketSupport. Send a message below or reach out
-          directly by email.
+          Open to full-stack and backend engineering roles, or a quick
+          walkthrough of TicketSupport. Send a note below or email me directly.
         </p>
       </div>
 
-      <div className="border-t border-border mt-8" aria-hidden />
+      <div className="border-t border-border mt-8" aria-hidden="true" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
-        <div className="lg:col-span-5 min-w-0 rounded-[6px] border border-border bg-surface p-4 sm:p-6 md:p-8 flex flex-col gap-6">
+        <div className="lg:col-span-5 min-w-0 rounded-[6px] border border-border-control bg-surface p-4 sm:p-6 md:p-8 flex flex-col gap-6">
           <div>
             <p className="text-eyebrow text-muted">Direct Email</p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-base sm:text-lg font-mono font-semibold text-foreground hover:text-accent transition-colors break-all mt-2 inline-block"
+              className="text-base sm:text-lg font-mono font-semibold text-foreground hover:text-accent transition-colors break-all mt-2 inline-flex min-h-[44px] items-center rounded-[4px]"
             >
               {CONTACT_EMAIL}
             </a>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3">
+            <div className="mt-3 flex flex-wrap items-center gap-3">
               <CopyEmailButton email={CONTACT_EMAIL} />
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-2 text-xs font-mono font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+                aria-label={`Open mail client to email ${CONTACT_EMAIL}`}
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-accent/70 bg-background px-3.5 py-2 text-xs font-mono font-medium text-foreground hover:border-accent hover:bg-accent/10 transition-colors"
               >
+                <MailIcon className="size-4 shrink-0 text-accent" />
                 <span>Open mail client</span>
-                <ArrowUpRightIcon className="size-3.5" />
               </a>
             </div>
           </div>
 
           <div className="border-t border-border pt-5">
             <p className="text-eyebrow text-muted">Links</p>
-            <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-small font-mono">
+            <div className="mt-2.5 flex flex-wrap gap-3 text-small font-mono">
               {socialLinks.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1 text-foreground hover:text-accent transition-colors underline-offset-4 hover:underline"
+                  aria-label={`${s.label} profile (opens in a new tab)`}
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-border-control bg-background px-3 py-2 text-xs font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
                 >
+                  <CodeIcon className="size-4 shrink-0 text-muted group-hover:text-accent transition-colors" />
                   <span>{s.label}</span>
-                  <ArrowUpRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               ))}
               <a
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 text-foreground hover:text-accent transition-colors underline-offset-4 hover:underline"
+                aria-label="Open Resume / CV (opens in a new tab)"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-[4px] border border-accent/70 bg-background px-3 py-2 text-xs font-medium text-foreground hover:border-accent hover:bg-accent/10 transition-colors"
               >
+                <FileIcon className="size-4 shrink-0 text-accent" />
                 <span>Resume / CV</span>
-                <ArrowUpRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </div>
