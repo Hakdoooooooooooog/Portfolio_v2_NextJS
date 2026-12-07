@@ -145,7 +145,7 @@
     }
   }
 
-  /* Full-width responsive page container */
+  /* Full-width responsive page container (right padding clears the right-edge icon rail) */
   .container-page {
     width: 100%;
     max-width: 100%;
@@ -157,7 +157,7 @@
   @media (min-width: 640px) {
     .container-page {
       padding-left: 2rem;
-      padding-right: 2rem;
+      padding-right: 3.75rem;
     }
   }
   @media (min-width: 768px) {

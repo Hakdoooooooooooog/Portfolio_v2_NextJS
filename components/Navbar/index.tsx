@@ -72,7 +72,8 @@ export default function Navbar() {
     }, 0);
   };
 
-  const showTopNavbar = isDesktop || !mobileMenuOpen;
+  const showTopNavbar = !isScrolled && (isDesktop || !mobileMenuOpen);
+  const showIconRail = isScrolled && (isDesktop || !mobileMenuOpen);
   const showMobileDrawer = !isDesktop && mobileMenuOpen;
 
   const enterTransition = shouldReduceMotion
@@ -85,7 +86,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Sticky Top Navbar */}
+      {/* Full-links Top Navbar: hides when scrolled past navbar height */}
       <AnimatePresence initial={false}>
         {showTopNavbar && (
           <motion.header
@@ -97,9 +98,7 @@ export default function Navbar() {
               y: shouldReduceMotion ? 0 : -16,
               transition: exitTransition,
             }}
-            className={`fixed top-0 inset-x-0 z-40 border-b border-border bg-background/95 backdrop-blur-md transition-shadow ${
-              isScrolled ? "shadow-xs" : ""
-            }`}
+            className="fixed top-0 inset-x-0 z-40 border-b border-border bg-background/95 backdrop-blur-md"
           >
             <div className="w-full px-5 sm:px-8 md:px-[3.75rem] h-16 flex items-center justify-between gap-4">
               <a
@@ -161,6 +160,61 @@ export default function Navbar() {
               </NavigationMenu.Root>
             </div>
           </motion.header>
+        )}
+      </AnimatePresence>
+
+      {/* Compact Icon-Only Rail inside the right outer gutter when scrolled */}
+      <AnimatePresence>
+        {showIconRail && (
+          <motion.aside
+            id="floating-nav-rail"
+            key="icon-rail"
+            initial={{
+              opacity: 0,
+              y: shouldReduceMotion ? 0 : 12,
+              scale: shouldReduceMotion ? 1 : 0.96,
+            }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: enterTransition }}
+            exit={{
+              opacity: 0,
+              y: shouldReduceMotion ? 0 : 12,
+              scale: shouldReduceMotion ? 1 : 0.96,
+              transition: exitTransition,
+            }}
+            aria-label="Floating navigation rail"
+            className="flex fixed bottom-6 md:bottom-8 right-1.5 z-50 w-[52px] flex-col items-center gap-1 rounded-[6px] border border-border-control bg-surface/95 backdrop-blur-md shadow-xl p-1"
+          >
+            <NavigationMenu.Root aria-label="Quick navigation">
+              <NavigationMenu.List className="flex flex-col items-center gap-1">
+                <NavItems items={navLinks} variant="icon-rail" />
+
+                <li className="w-6 h-px bg-border my-0.5" aria-hidden="true" />
+
+                <NavigationMenu.Item className="relative">
+                  <a
+                    href={RESUME_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open Resume / CV (opens in a new tab)"
+                    className="group relative grid place-items-center size-11 rounded-[4px] text-muted hover:text-foreground hover:bg-surface-subtle/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <FileIcon className="size-4" />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-full mr-2.5 px-2.5 py-1 rounded-[4px] border border-border-control bg-surface text-foreground text-xs font-mono whitespace-nowrap shadow-md opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-150 motion-reduce:transition-none inline-flex items-center gap-1"
+                    >
+                      <span>Resume</span>
+                      <ArrowUpRightIcon className="size-3.5" />
+                    </span>
+                  </a>
+                </NavigationMenu.Item>
+
+                <NavigationMenu.Item>
+                  <ThemeSwitch />
+                </NavigationMenu.Item>
+              </NavigationMenu.List>
+            </NavigationMenu.Root>
+          </motion.aside>
         )}
       </AnimatePresence>
 
