@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import ProjectThumbnail from "./project-thumbnail";
-import { ArrowUpRightIcon } from "@/portfolio/components/icons";
+import {
+  ChevronDownIcon,
+  CodeIcon,
+  ExternalLinkIcon,
+  LayersIcon,
+  TagIcon,
+} from "@/portfolio/components/icons";
 
 const MAX_VISIBLE_TAGS = 4;
 
@@ -16,6 +22,8 @@ export type CompactProjectRowProps = {
   liveUrl?: string;
   sourceUrl?: string;
   serverSourceUrl?: string;
+  releaseUrl?: string;
+  releaseLabel?: string;
 };
 
 export default function CompactProjectRow({
@@ -28,6 +36,8 @@ export default function CompactProjectRow({
   liveUrl,
   sourceUrl,
   serverSourceUrl,
+  releaseUrl,
+  releaseLabel = "Release",
 }: CompactProjectRowProps) {
   const [expanded, setExpanded] = useState(false);
   const visibleTags = expanded ? tags : tags.slice(0, MAX_VISIBLE_TAGS);
@@ -36,34 +46,49 @@ export default function CompactProjectRow({
   const paddedIndex = String(index).padStart(2, "0");
   const hasBothSources = Boolean(sourceUrl && serverSourceUrl);
   const sourceLabel = hasBothSources ? "Web Source" : "Source";
+  const placeholderKind = sourceUrl ? "API" : "PROTOTYPE";
 
   return (
-    <article className="flex flex-col sm:flex-row gap-4 py-5">
-      {imageSrc ? (
-        <div className="relative w-20 h-20 shrink-0 rounded-[4px] overflow-hidden border border-border bg-surface">
+    <article className="flex flex-col sm:flex-row gap-4 py-5 items-start">
+      <div className="relative w-full sm:w-32 aspect-[16/10] shrink-0 rounded-[4px] overflow-hidden border border-border-control bg-surface">
+        {imageSrc ? (
           <ProjectThumbnail src={imageSrc} alt={imageAlt ?? title} />
-        </div>
-      ) : null}
+        ) : (
+          <div
+            aria-hidden="true"
+            className="size-full flex flex-col items-center justify-center gap-1 bg-surface-subtle text-muted px-2 select-none"
+          >
+            {sourceUrl ? (
+              <CodeIcon className="size-4 text-accent" />
+            ) : (
+              <LayersIcon className="size-4 text-accent" />
+            )}
+            <span className="text-[11px] font-mono font-medium tracking-wider uppercase text-foreground/80">
+              {paddedIndex} · {placeholderKind}
+            </span>
+          </div>
+        )}
+      </div>
 
       <div className="flex-1 min-w-0 max-w-3xl">
         <div className="flex items-baseline gap-2.5">
-          {!imageSrc ? (
-            <span className="text-xs font-mono text-muted shrink-0">
-              {paddedIndex}
-            </span>
-          ) : null}
+          <span className="text-xs font-mono text-muted shrink-0">
+            {paddedIndex}
+          </span>
           <h3 className="text-heading-row text-foreground">{title}</h3>
         </div>
 
-        <p className="text-small text-muted mt-1.5">{description}</p>
+        <p className="text-small text-muted mt-1.5 leading-relaxed">
+          {description}
+        </p>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-muted">
-          <span className="flex flex-wrap gap-x-2 gap-y-1">
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-muted">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {visibleTags.map((tag, i) => (
               <span key={tag}>
                 {tag}
                 {i < visibleTags.length - 1 || overflow > 0 ? (
-                  <span className="ml-2 text-muted/50" aria-hidden>
+                  <span className="ml-2 text-muted" aria-hidden="true">
                     ·
                   </span>
                 ) : null}
@@ -74,9 +99,14 @@ export default function CompactProjectRow({
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
                 aria-expanded={expanded}
-                className="text-foreground transition-colors hover:text-accent underline-offset-4 hover:underline cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-1 px-1.5 text-foreground transition-colors hover:text-accent underline-offset-4 hover:underline cursor-pointer"
               >
-                {expanded ? "show less" : `+${overflow} more`}
+                <span>{expanded ? "Show less" : `+${overflow} more`}</span>
+                <ChevronDownIcon
+                  className={`size-4 transition-transform duration-200 motion-reduce:transition-none ${
+                    expanded ? "rotate-180" : ""
+                  }`}
+                />
               </button>
             ) : null}
           </span>
@@ -86,10 +116,11 @@ export default function CompactProjectRow({
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent hover:underline underline-offset-4"
+              aria-label={`Open live demo of ${title} (opens in a new tab)`}
+              className="group inline-flex min-h-[44px] items-center gap-1.5 px-1.5 text-foreground transition-colors hover:text-accent hover:underline underline-offset-4"
             >
+              <ExternalLinkIcon className="size-4 shrink-0 text-accent" />
               <span>Live Demo</span>
-              <ArrowUpRightIcon className="size-3.5" />
             </a>
           ) : null}
 
@@ -98,10 +129,11 @@ export default function CompactProjectRow({
               href={sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent hover:underline underline-offset-4"
+              aria-label={`View ${sourceLabel.toLowerCase()} of ${title} on GitHub (opens in a new tab)`}
+              className="group inline-flex min-h-[44px] items-center gap-1.5 px-1.5 text-foreground transition-colors hover:text-accent hover:underline underline-offset-4"
             >
+              <CodeIcon className="size-4 shrink-0 text-accent" />
               <span>{sourceLabel}</span>
-              <ArrowUpRightIcon className="size-3.5" />
             </a>
           ) : null}
 
@@ -110,10 +142,24 @@ export default function CompactProjectRow({
               href={serverSourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent hover:underline underline-offset-4"
+              aria-label={`View API source of ${title} on GitHub (opens in a new tab)`}
+              className="group inline-flex min-h-[44px] items-center gap-1.5 px-1.5 text-foreground transition-colors hover:text-accent hover:underline underline-offset-4"
             >
+              <CodeIcon className="size-4 shrink-0 text-muted group-hover:text-accent transition-colors" />
               <span>API Source</span>
-              <ArrowUpRightIcon className="size-3.5" />
+            </a>
+          ) : null}
+
+          {releaseUrl ? (
+            <a
+              href={releaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${releaseLabel} of ${title} on GitHub (opens in a new tab)`}
+              className="group inline-flex min-h-[44px] items-center gap-1.5 px-1.5 text-foreground transition-colors hover:text-accent hover:underline underline-offset-4"
+            >
+              <TagIcon className="size-4 shrink-0 text-muted group-hover:text-accent transition-colors" />
+              <span>{releaseLabel}</span>
             </a>
           ) : null}
         </div>

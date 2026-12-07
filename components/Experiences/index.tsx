@@ -9,23 +9,30 @@ export default function Experiences({
   className?: string;
 }) {
   return (
-    <section id="experiences" className={className}>
-      <div>
+    <section
+      id="experiences"
+      aria-labelledby="experiences-heading"
+      className={`container-page py-16 md:py-24 ${className}`}
+    >
+      <div className="max-w-3xl">
         <p className="text-eyebrow text-muted">Experience</p>
 
-        <h2 className="text-display-lg text-foreground mt-3">
+        <h2
+          id="experiences-heading"
+          className="text-display-lg text-foreground mt-3"
+        >
           Engineering background
         </h2>
 
         <p className="text-body text-muted mt-3">
-          From IT help desk triage and municipal systems support to shipping
-          full-stack platforms and Terraform-managed cloud infrastructure.
+          Hands-on roles across IT support, municipal web delivery, and
+          full-stack product engineering.
         </p>
       </div>
 
-      <div className="border-t border-border mt-6" aria-hidden />
+      <div className="border-t border-border mt-8" aria-hidden="true" />
 
-      <ol className="list-none p-0 divide-y divide-border mt-4">
+      <ol className="list-none p-0 divide-y divide-border mt-6 max-w-4xl">
         {experiencesData.map((experience, i) => {
           const delayMs = i * ENTRY_DELAY_MS;
           return (

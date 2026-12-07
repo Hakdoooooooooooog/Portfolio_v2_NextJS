@@ -21,14 +21,14 @@ export default function CertificateThumbnail({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label={`Enlarge ${alt}`}
-        className="relative size-full bg-surface cursor-zoom-in transition-colors hover:bg-accent/10 block"
+        className="relative size-full min-h-[44px] min-w-[44px] bg-background cursor-zoom-in transition-colors hover:bg-accent/10 block focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
       >
         <Image
           src={src}
           alt={alt}
           fill
           sizes="128px"
-          className="object-contain p-2"
+          className="object-contain p-1.5"
         />
       </button>
 

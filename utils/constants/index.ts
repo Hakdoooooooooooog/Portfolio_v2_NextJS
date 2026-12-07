@@ -21,9 +21,7 @@ export const stack: readonly string[] = [
   "Next.js",
   "NestJS",
   "PostgreSQL",
-  "Redis",
-  "Docker",
-  "AWS & Terraform",
+  "AWS",
 ];
 
 export const sectionNumbers: Record<string, string> = {
@@ -44,32 +42,31 @@ export const SITE_URL = "https://darenzhicap.netlify.app";
 export const aboutData: TAboutData = {
   greeting: "Darenz Jasper A. Hicap",
   name: "Darenz Jasper A. Hicap",
-  headline:
-    "Building reliable full-stack systems, cloud infrastructure, and practical AI tooling.",
+  headline: "Building reliable full-stack web apps and cloud infrastructure.",
   subheadline:
-    "Cum Laude BS IT graduate from Cavite State University. Former Full Stack Developer and IT Help Desk Specialist who has shipped production B2B platforms, AWS/Terraform setups, ERPNext modules, and event-driven internal tools.",
+    "BS IT graduate (Cum Laude) from Cavite State University. Former IT Help Desk Specialist turned Full-Stack Developer—experienced in shipping B2B web platforms, internal tools, and automated AWS deployments.",
   availability:
-    "Available for Full-Stack & AI Engineering roles — Cavite / Remote",
+    "Available for Full-Stack & Backend Engineering roles — Cavite / Remote",
   location: "Cavite, Philippines",
   timezone: "UTC+8",
   email: CONTACT_EMAIL,
   narrative: [
-    "I started out diagnosing hardware, networks, and corporate access tickets before moving into full-stack development. That background shapes how I build software: I care about how a NestJS queue behaves under load, how Terraform provisions the host it runs on, and whether the interface stays fast for the person using it all day.",
-    "Most of my work lives in TypeScript across Next.js, NestJS, Prisma, PostgreSQL, and Redis—integrating third party application. I prefer explicit data schemas, automated CI/CD checks, and systems that are straightforward for the next engineer to debug.",
+    "I started in IT support—troubleshooting hardware, networks, and access tickets—before moving into full-stack engineering. That background shapes how I build: I care just as much about clean data models and reliable deployments as I do about keeping the interface fast for the person using it all day. Most of my work is in TypeScript across Next.js, NestJS, PostgreSQL, and AWS, with a focus on code that is easy for the next engineer to read and debug.",
   ],
   currently: [
     {
       label: "Building",
       detail:
-        "TicketSupport, an IT helpdesk monorepo deployed on Netlify for triaging requests, tracking Asia/Manila SLAs, and coordinating support teams.",
+        "New workflow improvements and polish for TicketSupport (live at ticketsupport-helpdesk.vercel.app).",
     },
     {
       label: "Learning",
-      detail: "Japanese Hiragana reading and grammar via Genki I",
+      detail:
+        "Japanese (Hiragana & Genki I) and deeper Next.js/NestJS architecture.",
     },
     {
-      label: "Tinkering & Testing out",
-      detail: "New technological tools to speed up web development process and come up with more ideas, turning them to reality.",
+      label: "Exploring",
+      detail: "Practical AI workflows for faster prototyping and testing.",
     },
   ],
   stack,
@@ -123,7 +120,6 @@ export const skillCategories: TSkillCategory[] = [
     label: "Cloud & Platform",
     skills: [
       { src: "/images/skills/aws.webp", name: "AWS" },
-      { src: "/images/skills/aws-s3.webp", name: "AWS S3" },
       { src: "/images/skills/terraform.webp", name: "Terraform" },
       { src: "/images/skills/docker.webp", name: "Docker" },
       { src: "/images/skills/git.webp", name: "Git" },
@@ -313,6 +309,8 @@ export const CertificatesData: TCertificate[] = [
   },
 ];
 
+export const FEATURED_CREDENTIAL_IDS: readonly number[] = [9, 8, 2];
+
 export const ProjectsData: TProjectData[] = [
   {
     title: "TicketSupport",
@@ -322,52 +320,11 @@ export const ProjectsData: TProjectData[] = [
     walkthroughAvailable: true,
     statusNote: "Personal Monorepo · Private Repo",
     role: "Full-Stack Architect",
-    tags: [
-      "Turborepo",
-      "Next.js 16",
-      "NestJS 12",
-      "TypeScript",
-      "PostgreSQL 16",
-      "Prisma 7",
-      "Redis 7",
-      "BullMQ 5",
-      "Socket.IO",
-      "MinIO (S3)",
-      "Docker",
-    ],
+    tags: ["Next.js 16", "NestJS 12", "TypeScript", "PostgreSQL", "Redis"],
     context:
-      "Built after handling corporate help-desk triage firsthand. It replaces shared email inboxes with tracked queues, round-robin assignment, and Philippine business-hour SLAs.",
+      "Built from firsthand corporate help-desk experience to replace messy shared inboxes with tracked support queues, automatic assignment, and business-hour SLAs.",
     description:
-      "Separates customer requests (/portal) from staff triage (/admin) in a Turborepo monorepo backed by Next.js 16, NestJS 12, PostgreSQL, Redis, and BullMQ.",
-    highlights: [
-      "Socket.IO with a Redis adapter syncs ticket queues across instances and flags active viewers or typists so two engineers never send duplicate replies.",
-      "BullMQ coalesces rapid updates over a 45-second window into threaded email digests, skips redundant emails when a recipient is online via WebSocket, and retries transient failures up to five times.",
-      "Business-hour SLA engine calculates response and resolution deadlines against Asia/Manila working hours (Mon-Fri, 8am-5pm) and pauses on holidays, off-hours, and pending customer replies.",
-      "Diagnostic screenshots downscale in the browser and seal server-side on S3/MinIO over TLS, keeping all encryption keys out of client bundles.",
-      "Ships with knowledge-base deflection during ticket drafting, 10-second coalesced Discord webhook threads, Cloudflare Turnstile auth gates, and trigger-locked PostgreSQL audit logs.",
-    ],
-    architectureNotes: [
-      {
-        title: "Submission & Deflection (/portal)",
-        detail:
-          "Suggests published knowledge-base articles as customers type their ticket title to solve common questions before submission, and lets them cancel open tickets before work starts.",
-      },
-      {
-        title: "Round-Robin Dispatch & SLA Engine",
-        detail:
-          "Assigns new tickets to available department specialists via round-robin distribution while tracking Asia/Manila business hours and pausing automatically on holidays or customer-info holds.",
-      },
-      {
-        title: "Collision Avoidance (/admin)",
-        detail:
-          "Broadcasts live queue updates and agent viewing/typing presence via Socket.IO and Redis, while keeping internal staff notes and canned responses separate from customer replies.",
-      },
-      {
-        title: "Notifications, Sealing & Audit Trail",
-        detail:
-          "Coalesces email and Discord alerts with online suppression, seals S3/MinIO attachments server-side, collects 1-5 star CSAT ratings on closure, and locks security logs with PostgreSQL triggers.",
-      },
-    ],
+      "Separates a customer portal (/portal) and staff triage desk (/admin) in one TypeScript monorepo with live queue presence, coalesced email and Discord digests, and Asia/Manila SLA tracking.",
     images: [
       {
         src: "/images/projects/ticketsupport-01-dashboard.webp",
@@ -404,7 +361,7 @@ export const ProjectsData: TProjectData[] = [
       imageSrc: "/images/projects/ticketsupport-01-dashboard.webp",
       imageAlt:
         "TicketSupport IT Service Desk Queue dashboard showing live SLA metrics, CSAT score, team workload, and triage queue",
-      demoLink: "https://ticketsupport-helpdesk.netlify.app/",
+      demoLink: "https://ticketsupport-helpdesk.vercel.app",
     },
   },
   {
@@ -415,17 +372,7 @@ export const ProjectsData: TProjectData[] = [
     walkthroughAvailable: false,
     statusNote: "GP Synergia Build · Frontpage Preview",
     role: "Full-Stack Developer",
-    tags: [
-      "Next.js",
-      "NestJS",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Redis",
-      "AWS",
-      "Terraform",
-      "Docker",
-    ],
+    tags: ["Next.js", "NestJS", "PostgreSQL", "AWS", "Terraform"],
     context:
       "Commercial B2B storefront and ordering platform built at GP Synergia for institutional peptide buyers across Southeast Asia.",
     description:
@@ -451,17 +398,14 @@ export const ProjectsData: TProjectData[] = [
     role: "Frontend & Deployment",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     context:
-      "Built during my internship with the City Government of General Trias to give local students and residents online access to the public library catalog.",
+      "Online public library catalog built during my internship with the City Government of General Trias so residents and students can search available titles from home.",
     description:
-      "Next.js and TypeScript web catalog deployed to production for the City Public Library of General Trias, Cavite.",
-    highlights: [
-      "Built client-side catalog search and filtering with Next.js, TypeScript, and Tailwind CSS.",
-      "Shipped the production Netlify deployment alongside on-site network and workstation support across municipal offices.",
-    ],
+      "Fast book search and category filtering built with Next.js, TypeScript, and Tailwind CSS, deployed live on Netlify.",
     link: "https://github.com/Hakdoooooooooooog/e-library",
     metadata: {
       imageSrc: "/images/projects/ecplgt-thumbnail.webp",
-      imageAlt: "E-CPLGT E-Library",
+      imageAlt:
+        "E-CPLGT public library web catalog homepage showing book search and municipal library sections",
       demoLink: "https://e-cplgt.netlify.app/",
     },
   },
@@ -473,50 +417,46 @@ export const ProjectsData: TProjectData[] = [
     walkthroughAvailable: false,
     statusNote: "Cavite State University ICT Dept",
     role: "Full-Stack Developer",
-    tags: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Prisma",
-      "Zustand",
-      "Zod",
-      "AWS S3",
-    ],
+    tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL"],
     context:
-      "Learning and exam-prep platform built for Cavite State University's ICT department to run standardized TOPCIT competency assessments.",
+      "Exam-prep and learning platform built for Cavite State University's ICT department to run standardized TOPCIT practice assessments.",
     description:
-      "Organizes hierarchical study syllabi, timed practice exams, and automated scoring behind role-based student and instructor permissions.",
-    highlights: [
-      "Separated the React + TypeScript web client and the Express + Prisma REST API into dedicated repositories.",
-      "Enforced JWT role-based access control, stored course media in AWS S3, and validated client state with Zod and Zustand.",
-    ],
+      "Decoupled React and Node/Express platform for study modules, timed mock exams, automated scoring, and AWS S3 media storage.",
     link: "https://github.com/Hakdoooooooooooog/lcms-topcit-app",
     metadata: {
       imageSrc: "/images/projects/topcit-thumbnail.webp",
-      imageAlt: "TOPCIT Learners Content Management System",
+      imageAlt:
+        "TOPCIT LCMS student dashboard displaying study modules, exam readiness, and practice quizzes",
       serverLink: "https://github.com/Hakdoooooooooooog/topcit-lcms-app-server",
     },
   },
   {
     title: "Event Management System API",
-    tags: ["API", "Node.js", "Express", "Prisma", "PostgreSQL"],
+    tags: ["Node.js", "Express", "Prisma", "PostgreSQL"],
     description:
-      "Node.js and Express REST API for event scheduling and attendee registration, using PostgreSQL transactions and Prisma to keep bookings consistent.",
+      "REST API for event scheduling and attendee registration using database transactions to prevent double-bookings.",
     link: "https://github.com/Hakdoooooooooooog/Event-management-system-server",
   },
   {
-    title: "IoT RFID Warehouse Tracking System (Proposed)",
-    tags: [
-      "Python",
-      "Raspberry Pi 5",
-      "Linux CLI",
-      "M5Stack UHF RFID",
-      "PostgreSQL",
-    ],
+    title: "IoT RFID Warehouse Tracking (Prototype)",
+    tags: ["Python", "Raspberry Pi 5", "UHF RFID", "PostgreSQL"],
     description:
-      "Raspberry Pi 5 terminal prototype for Redbiomed that reads M5Stack UHF RFID tags in Python to log warehouse vial movements in PostgreSQL.",
+      "Raspberry Pi 5 and Python terminal prototype for Redbiomed that scans UHF RFID tags to log warehouse inventory movements.",
+  },
+  {
+    title: "Media Utilities",
+    tags: ["Python", "Tkinter", "FFmpeg", "ONNX Runtime"],
+    description:
+      "Offline Windows desktop app for target-size video compression, local AI background removal, and PDF/DOCX editing.",
+    link: "https://github.com/Hakdoooooooooooog/media-utilities",
+    metadata: {
+      imageSrc: "/images/projects/media-utilities-thumbnail.webp",
+      imageAlt:
+        "Media Utilities offline desktop app preview showing video compression, AI background removal, and PDF/DOCX tools",
+      releaseLink:
+        "https://github.com/Hakdoooooooooooog/media-utilities/releases/tag/v1.2.1",
+      releaseLabel: "Release v1.2.1",
+    },
   },
 ];
 
@@ -528,29 +468,19 @@ export const experiencesData: TExperienceData[] = [
       location: "Cavite, Philippines",
       startDate: "Dec 2025",
       endDate: "Jun 2026",
+      logo: {
+        src: "/logos/gp-synergia.png",
+        monogram: "GP",
+        tone: "corporate",
+      },
     },
     additionalInfo: {
       bullets: [
-        "Built the Redbiomed B2B platform with modular NestJS APIs and a Next.js storefront, adding Redis caching to keep catalog queries under 120ms.",
-        "Provisioned EC2, S3, and VPC infrastructure with Terraform and modeled PostgreSQL schemas via Prisma ORM.",
-        "Set up self-hosted GitLab CE and multi-stage Docker CI/CD pipelines, cutting deployment cycles from hours to under 10 minutes.",
-        "Customized and maintained a self-hosted ERPNext instance covering operations, payroll, and inventory workflows.",
-        "Designed a Raspberry Pi 5 Python prototype integrating M5Stack UHF RFID readers for warehouse vial tracking.",
-        "Integrated Claude Code and Model Context Protocol (MCP) tooling into internal code review and test-generation workflows.",
+        "Engineered the Redbiomed B2B platform and its AWS/Terraform infrastructure (see Selected Work above).",
+        "Customized and maintained a self-hosted ERPNext system supporting daily operations, payroll, and inventory workflows.",
+        "Introduced AI-assisted code review and test-generation workflows (Claude Code & MCP) to speed up team delivery.",
       ],
-      skills: [
-        "NestJS",
-        "Next.js",
-        "TypeScript",
-        "Python",
-        "PostgreSQL",
-        "Redis",
-        "Docker",
-        "AWS",
-        "Terraform",
-        "GitLab CI/CD",
-        "ERPNext",
-      ],
+      skills: ["NestJS", "Next.js", "TypeScript", "ERPNext", "Terraform"],
     },
   },
   {
@@ -560,19 +490,23 @@ export const experiencesData: TExperienceData[] = [
       location: "Cavite, Philippines",
       startDate: "Nov 2025",
       endDate: "Dec 2025",
+      logo: {
+        src: "/logos/gp-synergia.png",
+        monogram: "GP",
+        tone: "corporate",
+      },
     },
     additionalInfo: {
       bullets: [
-        "Managed Microsoft Entra ID (Azure AD) access policies and RBAC permissions for 50+ corporate users.",
-        "Rebuilt internal ticket routing rules, cutting average incident turnaround by 30%.",
-        "Handled Level 1/2 hardware diagnostics, network troubleshooting, and workstation rollouts with a 98% first-week resolution rate.",
+        "Managed Microsoft Entra ID access policies and role permissions for 50+ employees.",
+        "Redesigned internal ticket routing rules, cutting average incident turnaround time by 30%.",
+        "Handled Level 1/2 hardware, network, and workstation rollouts with a 98% first-week resolution rate.",
       ],
       skills: [
         "Microsoft Entra ID",
-        "Ticketing Pipelines",
         "RBAC",
+        "Ticketing Pipelines",
         "Hardware Diagnostics",
-        "Network Troubleshooting",
       ],
     },
   },
@@ -583,11 +517,16 @@ export const experiencesData: TExperienceData[] = [
       location: "General Trias, Cavite",
       startDate: "Mar 2025",
       endDate: "Jun 2025",
+      logo: {
+        src: "/logos/general-trias.png",
+        monogram: "GT",
+        tone: "civic",
+      },
     },
     additionalInfo: {
       bullets: [
-        "Deployed and configured the production CPLGT e-Library web platform (Next.js) for municipal patrons.",
-        "Audited 100+ digital inventory hardware records and resolved Level 1 network and hardware issues across municipal offices.",
+        "Launched and maintained the E-CPLGT public library web catalog (see Selected Work above).",
+        "Audited 100+ municipal hardware assets and resolved daily workstation and network issues across city offices.",
       ],
       skills: [
         "Next.js",
