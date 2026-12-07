@@ -317,9 +317,9 @@ export const ProjectsData: TProjectData[] = [
     title: "TicketSupport",
     featured: true,
     status: "Production",
-    isPrivateRepo: true,
+    isPrivateRepo: false,
     walkthroughAvailable: true,
-    statusNote: "Personal Monorepo · Private Repo",
+    statusNote: "Personal Monorepo · Open Source",
     role: "Full-Stack Architect",
     tags: ["Next.js 16", "NestJS 12", "TypeScript", "PostgreSQL", "Redis"],
     context:
@@ -358,6 +358,7 @@ export const ProjectsData: TProjectData[] = [
           "Authentication Portal: Sign-in and registration gated by Cloudflare Turnstile",
       },
     ],
+    link: "https://github.com/Hakdoooooooooooog/ticket-support-v1",
     metadata: {
       imageSrc: "/images/projects/ticketsupport-01-dashboard.webp",
       imageAlt:

@@ -21,8 +21,9 @@ The site uses a continuous single-page funnel:
 ## Featured Work
 
 ### 1. TicketSupport (Flagship Personal Project)
-- **Status:** Production (Personal Project · Private Repository)
-- **Live Demo:** https://ticketsupport-helpdesk.netlify.app/
+- **Status:** Production (Personal Project · Open Source)
+- **Live Demo:** https://ticketsupport-helpdesk.vercel.app
+- **Source:** https://github.com/Hakdoooooooooooog/ticket-support-v1
 - **Stack:** Turborepo, Next.js 16, NestJS 12, TypeScript, Tailwind CSS v4, Socket.IO, TanStack Query, Prisma 7, PostgreSQL 16, Redis 7, BullMQ 5, MinIO (S3), Cloudflare Turnstile, Docker.
 - **Overview:** An IT service desk and incident triage monorepo built after handling corporate help-desk routing firsthand. Separates customer requests (`/portal`) from staff triage (`/admin`).
 - **Key Features:** Socket.IO with a Redis adapter for live queue sync and collision warnings, BullMQ 45-second email digesting with WebSocket online suppression, Philippine business-hours SLA tracking (`Asia/Manila`) with holiday and customer-hold pauses, client-side screenshot downscaling with server-side MinIO attachment sealing, 10-second coalesced Discord webhook threads, Cloudflare Turnstile auth gates, and trigger-locked PostgreSQL audit logs.
