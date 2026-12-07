@@ -22,46 +22,54 @@ export default function Projects() {
   const { featured, rest } = partitionProjects(ProjectsData);
 
   return (
-    <section id="projects" className="container-page py-16 md:py-24">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="container-page py-16 md:py-24"
+    >
       <div className="max-w-3xl">
         <p className="text-eyebrow text-muted">Selected Work</p>
 
-        <h2 className="text-display-lg text-foreground mt-3">
+        <h2 id="projects-heading" className="text-display-lg text-foreground mt-3">
           Production systems &amp; case studies
         </h2>
 
         <p className="text-body text-muted mt-3">
-          Full-stack platforms, infrastructure builds, and tools engineered from
-          schema design through deployment.
+          Web apps, internal tools, and cloud deployments built from database
+          design through production.
         </p>
       </div>
 
-      <div className="border-t border-border mt-8" aria-hidden />
+      <div className="border-t border-border mt-8" aria-hidden="true" />
 
-      <div className="mt-10 grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
-        {featured.map((project, idx) => (
-          <FeaturedProjectCard
-            key={project.title}
-            index={idx + 1}
-            title={project.title}
-            tags={project.tags ?? []}
-            context={project.context}
-            description={project.description}
-            role={project.role}
-            status={project.status}
-            statusNote={project.statusNote}
-            isPrivateRepo={project.isPrivateRepo}
-            walkthroughAvailable={project.walkthroughAvailable}
-            highlights={project.highlights}
-            architectureNotes={project.architectureNotes}
-            images={project.images}
-            fallbackImageSrc={project.metadata?.imageSrc ?? ""}
-            fallbackImageAlt={project.metadata?.imageAlt ?? project.title}
-            liveUrl={project.metadata?.demoLink}
-            sourceUrl={project.link}
-            serverSourceUrl={project.metadata?.serverLink}
-          />
-        ))}
+      <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {featured.map((project, idx) => {
+          const isPrimaryFeatured = idx === 0;
+          return (
+            <FeaturedProjectCard
+              key={project.title}
+              index={idx + 1}
+              isWideFeatured={isPrimaryFeatured}
+              title={project.title}
+              tags={project.tags ?? []}
+              context={project.context}
+              description={project.description}
+              role={project.role}
+              status={project.status}
+              statusNote={project.statusNote}
+              isPrivateRepo={project.isPrivateRepo}
+              walkthroughAvailable={project.walkthroughAvailable}
+              highlights={project.highlights}
+              architectureNotes={project.architectureNotes}
+              images={project.images}
+              fallbackImageSrc={project.metadata?.imageSrc ?? ""}
+              fallbackImageAlt={project.metadata?.imageAlt ?? project.title}
+              liveUrl={project.metadata?.demoLink}
+              sourceUrl={project.link}
+              serverSourceUrl={project.metadata?.serverLink}
+            />
+          );
+        })}
       </div>
 
       {rest.length > 0 ? (
@@ -94,6 +102,8 @@ export default function Projects() {
                     liveUrl={project.metadata?.demoLink}
                     sourceUrl={project.link}
                     serverSourceUrl={project.metadata?.serverLink}
+                    releaseUrl={project.metadata?.releaseLink}
+                    releaseLabel={project.metadata?.releaseLabel}
                   />
                 </li>
               );

@@ -19,18 +19,18 @@ export default function ProjectThumbnail({ src, alt }: ProjectThumbnailProps) {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label={`Enlarge ${alt}`}
-        className="relative size-full bg-surface cursor-zoom-in transition-colors hover:bg-accent/10 block"
+        className="relative size-full min-h-[44px] min-w-[44px] bg-surface cursor-zoom-in transition-colors hover:bg-accent/10 block focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
       >
         <Image
           src={src}
           alt={alt}
           fill
-          sizes="96px"
-          className="object-cover"
+          sizes="160px"
+          className="object-cover object-center"
         />
         <span
-          aria-hidden
-          className="md:hidden absolute bottom-1 right-1 grid place-items-center size-5 rounded bg-background/70 text-foreground backdrop-blur-xs border border-border/70"
+          aria-hidden="true"
+          className="md:hidden absolute bottom-1 right-1 grid place-items-center size-5 rounded bg-background/80 text-foreground backdrop-blur-xs border border-border-control"
         >
           <ExpandIcon className="size-3" />
         </span>
