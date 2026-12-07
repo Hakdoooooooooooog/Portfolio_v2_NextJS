@@ -29,7 +29,7 @@ const NAV_ICON_MAP: Record<string, ComponentType<LucideProps>> = {
 
 type NavItemsProps = {
   items: TNavigationLink[];
-  variant?: "inline" | "icon-rail" | "mobile-rail";
+  variant?: "inline" | "mobile-rail";
   onItemClick?: () => void;
 };
 
@@ -182,32 +182,6 @@ export default function NavItems({
   return items.map((item) => {
     const isActive = mounted && activeSection === item.href;
     const Icon = NAV_ICON_MAP[item.href] ?? HomeIcon;
-
-    if (variant === "icon-rail") {
-      return (
-        <NavigationMenu.Item key={item.label} className="relative">
-          <NavigationMenu.Link
-            href={item.href}
-            aria-label={item.label}
-            aria-current={isActive ? "location" : undefined}
-            onClick={() => handleLinkClick(item.href)}
-            className={`group relative grid place-items-center size-11 rounded-[4px] transition-colors duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-              isActive
-                ? "bg-surface-subtle text-accent"
-                : "text-muted hover:text-foreground hover:bg-surface-subtle/60"
-            }`}
-          >
-            <Icon className="size-4" />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-full mr-2.5 px-2.5 py-1 rounded-[4px] border border-border-control bg-surface text-foreground text-xs font-mono whitespace-nowrap shadow-md opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-150 motion-reduce:transition-none"
-            >
-              {item.label}
-            </span>
-          </NavigationMenu.Link>
-        </NavigationMenu.Item>
-      );
-    }
 
     if (variant === "mobile-rail") {
       return (

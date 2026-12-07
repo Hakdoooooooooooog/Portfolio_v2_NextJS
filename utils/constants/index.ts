@@ -108,7 +108,8 @@ export const skillCategories: TSkillCategory[] = [
     label: "Backend & Data",
     skills: [
       { src: "/images/skills/nest-js.webp", name: "NestJS" },
-      { src: "/images/skills/nodejs-express-js.webp", name: "Node.js / Express" },
+      { src: "/images/skills/nodejs-express-js.webp", name: "Node.js" },
+      { name: "Express" },
       { src: "/images/skills/java.webp", name: "Java" },
       { src: "/images/skills/prisma.webp", name: "Prisma" },
       { src: "/images/skills/postgresql.webp", name: "PostgreSQL" },

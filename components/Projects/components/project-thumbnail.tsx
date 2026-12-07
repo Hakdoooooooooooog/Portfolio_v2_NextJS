@@ -25,7 +25,7 @@ export default function ProjectThumbnail({ src, alt }: ProjectThumbnailProps) {
           src={src}
           alt={alt}
           fill
-          sizes="160px"
+          sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover object-center"
         />
         <span
