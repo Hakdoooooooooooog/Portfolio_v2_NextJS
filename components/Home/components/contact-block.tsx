@@ -3,7 +3,7 @@
 import { socialLinks } from "@/portfolio/utils/constants";
 import {
   ArrowUpRightIcon,
-  CodeIcon,
+  GitHubIcon,
   LinkedInIcon,
 } from "@/portfolio/components/icons";
 
@@ -12,7 +12,7 @@ export default function ContactBlock({ className }: { className?: string }) {
     <div className={className}>
       <div className="flex flex-wrap items-center justify-center md:justify-end gap-2">
         {socialLinks.map(({ label, href, handle, type }) => {
-          const SocialIcon = type === "linkedin" ? LinkedInIcon : CodeIcon;
+          const SocialIcon = type === "linkedin" ? LinkedInIcon : GitHubIcon;
 
           return (
             <a

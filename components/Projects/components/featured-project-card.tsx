@@ -82,7 +82,6 @@ export default function FeaturedProjectCard({
 
   const currentImage = galleryImages[activeImageIndex] ?? galleryImages[0];
   const hasMultipleImages = galleryImages.length > 1;
-  const paddedIndex = String(index).padStart(2, "0");
   const hasBothSources = Boolean(sourceUrl && serverSourceUrl);
   const sourceLabel = hasBothSources ? "Web Source" : "Source";
 
@@ -423,7 +422,6 @@ export default function FeaturedProjectCard({
       <div className="flex-1 flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border text-xs font-mono text-muted">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-foreground font-semibold">{paddedIndex}</span>
             {status ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] border border-border-control bg-surface-subtle text-xs font-medium uppercase tracking-wider text-foreground">
                 <span
@@ -435,9 +433,11 @@ export default function FeaturedProjectCard({
             ) : null}
             {role ? (
               <span className="inline-flex items-center gap-2">
-                <span className="hidden sm:inline" aria-hidden="true">
-                  ·
-                </span>
+                {status ? (
+                  <span className="hidden sm:inline" aria-hidden="true">
+                    ·
+                  </span>
+                ) : null}
                 <span>{role}</span>
               </span>
             ) : null}

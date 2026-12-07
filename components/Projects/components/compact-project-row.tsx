@@ -13,7 +13,6 @@ import {
 const MAX_VISIBLE_TAGS = 4;
 
 export type CompactProjectRowProps = {
-  index: number;
   title: string;
   tags: readonly string[];
   description: string;
@@ -27,7 +26,6 @@ export type CompactProjectRowProps = {
 };
 
 export default function CompactProjectRow({
-  index,
   title,
   tags,
   description,
@@ -43,7 +41,6 @@ export default function CompactProjectRow({
   const visibleTags = expanded ? tags : tags.slice(0, MAX_VISIBLE_TAGS);
   const overflow = tags.length - MAX_VISIBLE_TAGS;
 
-  const paddedIndex = String(index).padStart(2, "0");
   const hasBothSources = Boolean(sourceUrl && serverSourceUrl);
   const sourceLabel = hasBothSources ? "Web Source" : "Source";
   const placeholderKind = sourceUrl ? "API" : "PROTOTYPE";
@@ -64,19 +61,14 @@ export default function CompactProjectRow({
               <LayersIcon className="size-5 text-accent" />
             )}
             <span className="text-[11px] font-mono font-medium tracking-wider uppercase text-foreground/80">
-              {paddedIndex} · {placeholderKind}
+              {placeholderKind}
             </span>
           </div>
         )}
       </div>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <div className="flex items-baseline gap-2.5">
-          <span className="text-xs font-mono text-muted shrink-0">
-            {paddedIndex}
-          </span>
-          <h3 className="text-heading-row text-foreground">{title}</h3>
-        </div>
+        <h3 className="text-heading-row text-foreground">{title}</h3>
 
         <p className="text-small text-muted mt-1.5 leading-relaxed">
           {description}

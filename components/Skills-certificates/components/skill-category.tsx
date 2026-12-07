@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { TSkillData } from "@/portfolio/utils/types";
-import { CodeIcon } from "@/portfolio/components/icons";
+import { ExpressIcon } from "@/portfolio/components/icons";
 
 type SkillCategoryProps = {
   label: string;
@@ -20,7 +20,7 @@ function SkillTag({ src, name }: TSkillData) {
           className="size-4 shrink-0 object-contain"
         />
       ) : (
-        <CodeIcon className="size-4 shrink-0 text-muted" />
+        <ExpressIcon className="size-4 shrink-0 text-muted" />
       )}
       <span>{name}</span>
     </span>

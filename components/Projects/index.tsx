@@ -77,10 +77,9 @@ export default function Projects() {
           <p className="text-eyebrow text-muted">Other work &amp; prototypes</p>
 
           <ul className="mt-6 list-none p-0 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {rest.map((project, i) => (
+            {rest.map((project) => (
               <li key={project.title} className="min-w-0">
                 <CompactProjectRow
-                  index={i + 1}
                   title={project.title}
                   tags={project.tags ?? []}
                   description={project.description}

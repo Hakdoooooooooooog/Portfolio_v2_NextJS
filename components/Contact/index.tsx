@@ -5,8 +5,8 @@ import {
   socialLinks,
 } from "@/portfolio/utils/constants";
 import {
-  CodeIcon,
   FileIcon,
+  GitHubIcon,
   LinkedInIcon,
   MailIcon,
 } from "@/portfolio/components/icons";
@@ -67,7 +67,7 @@ export default function ContactSection() {
             <div className="mt-2.5 flex flex-wrap gap-3 text-small font-mono">
               {socialLinks.map((s) => {
                 const SocialIcon =
-                  s.type === "linkedin" ? LinkedInIcon : CodeIcon;
+                  s.type === "linkedin" ? LinkedInIcon : GitHubIcon;
 
                 return (
                   <a
